@@ -9,6 +9,12 @@ export interface RemoveRequest {
   bitmap: ImageBitmap
 }
 
+export interface ConfigureRequest {
+  type: 'configure'
+  modelBase: string
+  ortBase: string
+}
+
 export interface PreloadRequest {
   type: 'preload'
   modelId: ModelId
@@ -19,7 +25,7 @@ export interface CancelRequest {
   id: number
 }
 
-export type WorkerRequest = RemoveRequest | PreloadRequest | CancelRequest
+export type WorkerRequest = ConfigureRequest | RemoveRequest | PreloadRequest | CancelRequest
 
 export interface StatusResponse {
   type: 'status'

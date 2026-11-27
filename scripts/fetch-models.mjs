@@ -4,7 +4,7 @@
  *
  * Models are not committed to git (they are large). Run this once before
  * `npm run dev`, or upload the files to your own object storage and set
- * VITE_MODEL_BASE_URL when building for production.
+ * NEXT_PUBLIC_MODEL_BASE_URL when building for production.
  */
 import { createWriteStream } from 'node:fs'
 import { mkdir, stat } from 'node:fs/promises'

@@ -20,13 +20,12 @@ non-commercial without a separate BRIA commercial licence.
 | --- | --- | --- |
 | ONNX Runtime / onnxruntime-web | MIT | https://github.com/microsoft/onnxruntime |
 | React / React DOM | MIT | https://github.com/facebook/react |
-| Vite | MIT | https://github.com/vitejs/vite |
+| Next.js | MIT | https://github.com/vercel/next.js |
 | Tailwind CSS | MIT | https://github.com/tailwindlabs/tailwindcss |
 | Lucide icons | ISC | https://github.com/lucide-icons/lucide |
 | Inter typeface | SIL Open Font License 1.1 | https://github.com/rsms/inter |
 | tailwind-merge | MIT | https://github.com/dcastil/tailwind-merge |
 | clsx | MIT | https://github.com/lukeed/clsx |
-| vite-plugin-static-copy | MIT | https://github.com/vitejs/vite-plugin-static-copy |
 | TypeScript | Apache-2.0 | https://github.com/microsoft/TypeScript |
 | Vitest | MIT | https://github.com/vitest-dev/vitest |
 | Playwright | Apache-2.0 | https://github.com/microsoft/playwright |

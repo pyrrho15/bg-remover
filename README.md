@@ -29,11 +29,13 @@ A privacy-first, **100% in-browser** background remover. Drop in an image, get a
 4. The mask is min-max normalised, cleaned, upscaled, and composited with the original using `destination-in` on an `OffscreenCanvas`.
 5. The result is converted to a PNG `Blob` and shown through an object URL. Nothing is written to a server or database.
 
+The Next.js page is a client component. Next handles the shell, metadata, and static export; the background-removal flow itself is unchanged from the original React implementation.
+
 ## Tech stack
 
 | Layer | Choice |
 | --- | --- |
-| UI | React 19, TypeScript, Vite 8, Tailwind CSS 4 |
+| UI | React 19, Next.js 16 App Router (static export), TypeScript, Tailwind CSS 4 |
 | Icons & font | `lucide-react`, self-hosted Inter Variable |
 | Inference | `onnxruntime-web` 1.31.1, WebGPU → WASM |
 | Models | `u2netp` (Apache-2.0), `silueta` (Apache-2.0), `BEN2` (MIT) |
@@ -45,7 +47,7 @@ The app deliberately avoids the non-commercial `RMBG-1.4` / `RMBG-2.0` models.
 
 ## Quick start
 
-Requirements: **Node.js 20.19+ or 22.12+** (Vite 8), npm.
+Requirements: **Node.js 20.19+ or 22.12+**, npm.
 
 ```bash
 npm install
@@ -53,7 +55,9 @@ npm run models     # downloads ~255 MB of ONNX weights into public/models (gitig
 npm run dev
 ```
 
-Open <http://localhost:5173>.
+Open <http://localhost:3000>.
+
+`npm run dev` runs `next dev --webpack` and prepares `public/ort/` automatically. The webpack flag is used because the ONNX inference worker is bundled as a real module worker. `next build` uses the same bundler.
 
 > The first removal downloads the selected model from your dev server. Fast is preloaded after the page settles. The model is then cached in the browser.
 
@@ -61,14 +65,18 @@ Open <http://localhost:5173>.
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Vite dev server with COOP/COEP headers |
+| `npm run dev` | Next dev server on port 3000 (webpack) with COOP/COEP headers |
 | `npm run models` | Downloads the three ONNX files into `public/models` |
-| `npm run build` | Type-checks and builds `dist` |
-| `npm run preview` | Serves the production build locally |
+| `npm run build` | Type-checks, exports the static app to `out/`, cleans external assets |
+| `npm run preview` | Serves `out/` locally with COOP/COEP headers |
 | `npm test` | Unit tests (Vitest) |
 | `npm run test:e2e` | Playwright browser flow (starts the dev server if needed) |
 | `npm run typecheck` | TypeScript only |
 | `npm run lint` | Oxlint |
+
+`npm run dev` and `npm run build` run `scripts/prepare-assets.mjs` first. It copies the six ONNX Runtime WebAssembly files into `public/ort/` (gitignored). When `NEXT_PUBLIC_ORT_BASE_URL` is set, it removes `public/ort/` instead so a CDN/R2 copy is used.
+
+`npm run build` produces `out/` because the app uses Next's `output: 'export'`. There is no Node server in production.
 
 ### Tests
 
@@ -101,6 +109,8 @@ When you replace a model file, bump both cache versions so returning visitors do
 - `CACHE_NAME` in `src/worker/modelCache.ts` (Cache Storage bucket)
 
 ## Production builds
+
+Next is configured with `output: 'export'`, so every build is a static site in `out/`.
 
 ### Option A — Cloudflare Pages + R2 (recommended)
 
@@ -163,19 +173,19 @@ Cloudflare Pages preview deployments use a different `*.pages.dev` origin.
 4. Create a Pages project from the repo and set:
 
    - Build command: `npm run build`
-   - Output directory: `dist`
+   - Output directory: `out`
    - Environment variables:
-     - `VITE_MODEL_BASE_URL=https://assets.example.com/models`
-     - `VITE_ORT_BASE_URL=https://assets.example.com/ort/` (**trailing slash required**)
+     - `NEXT_PUBLIC_MODEL_BASE_URL=https://assets.example.com/models`
+     - `NEXT_PUBLIC_ORT_BASE_URL=https://assets.example.com/ort/` (**trailing slash required**)
 
-5. Deploy. `public/_headers` already sends the cross-origin isolation headers:
+5. Deploy. `public/_headers` is copied to `out/_headers` and sends the cross-origin isolation headers:
 
 ```
 Cross-Origin-Opener-Policy: same-origin
 Cross-Origin-Embedder-Policy: credentialless
 ```
 
-When `VITE_MODEL_BASE_URL` is set, the build removes `dist/models` after copying `public/`. When `VITE_ORT_BASE_URL` is set, the ORT runtime is not copied and the dead hashed WASM emitted by Vite is removed. A production build with both variables set is **under 2 MB** plus your models on R2, and CI does **not** need to run `npm run models`.
+When `NEXT_PUBLIC_MODEL_BASE_URL` is set, the post-build step removes `out/models`. When `NEXT_PUBLIC_ORT_BASE_URL` is set, it removes `out/ort` and the runtime is served from R2. The build also removes the dead hashed asyncify WASM that Next/webpack emits. A production build with both variables set is about **3 MB** plus your models on R2, and CI does **not** need to run `npm run models`.
 
 #### Why the ORT files are on R2 too
 
@@ -183,19 +193,21 @@ When `VITE_MODEL_BASE_URL` is set, the build removes `dist/models` after copying
 
 ### Option B — VPS or any static host without a per-file limit
 
-If your host can serve 300 MB of static files, you can keep everything together:
+If your host can serve 350 MB of static files, keep everything together:
 
 ```bash
 npm run models
-npm run build          # dist includes models/ and ort/, ~327 MB
+npm run build          # out includes models/ and ort/, ~330 MB
 ```
 
-Serve `dist` with HTTPS and these headers on every route:
+Serve `out/` with HTTPS and these headers on every route:
 
 ```
 Cross-Origin-Opener-Policy: same-origin
 Cross-Origin-Embedder-Policy: credentialless
 ```
+
+`npm run preview` does this locally. For production, use Nginx or Caddy.
 
 #### Nginx
 
@@ -205,7 +217,7 @@ Cross-Origin-Embedder-Policy: credentialless
 server {
     listen 443 ssl;
     server_name example.com;
-    root /srv/cutora/dist;
+    root /srv/cutora/out;
     index index.html;
 
     add_header Cross-Origin-Opener-Policy "same-origin" always;
@@ -228,7 +240,7 @@ server {
 
 ```caddy
 example.com {
-    root * /srv/cutora/dist
+    root * /srv/cutora/out
     encode zstd gzip
     header Cross-Origin-Opener-Policy same-origin
     header Cross-Origin-Embedder-Policy credentialless
@@ -242,49 +254,63 @@ HTTPS is required for `Cache Storage`, WebGPU, and other secure-context APIs. `l
 
 ### Vercel
 
-`vercel.json` is included with the COOP/COEP headers and the correct build/output
-settings. Vercel’s static file limits are too small for the 209 MB Best model, so
-set both `VITE_MODEL_BASE_URL` and `VITE_ORT_BASE_URL` to your R2/CDN URLs (as in
-Option A) before deploying.
+`vercel.json` is included with the COOP/COEP headers and `outputDirectory: "out"`.
+Vercel’s static file limits are too small for the 209 MB Best model, so set both
+`NEXT_PUBLIC_MODEL_BASE_URL` and `NEXT_PUBLIC_ORT_BASE_URL` to your R2/CDN URLs
+(as in Option A) before deploying.
 
 ### Environment variables
 
 | Variable | Required | Notes |
 | --- | --- | --- |
-| `VITE_MODEL_BASE_URL` | Production, if models are external | Folder containing `u2netp.onnx`, `silueta.onnx`, `ben2-fp16.onnx`. No trailing slash needed. |
-| `VITE_ORT_BASE_URL` | Production, if the runtime is external | Folder containing the `ort-wasm-*` files. **Must end with `/`.** |
+| `NEXT_PUBLIC_MODEL_BASE_URL` | Production, if models are external | Folder containing `u2netp.onnx`, `silueta.onnx`, `ben2-fp16.onnx`. No trailing slash needed. |
+| `NEXT_PUBLIC_ORT_BASE_URL` | Production, if the runtime is external | Folder containing the `ort-wasm-*` files. **Must end with `/`.** |
 
-Both are build-time values baked into the client. See [`.env.example`](.env.example).
+Both are build-time values baked into the client. See [`.env.example`](.env.example). The main thread sends them to the worker before the first job, so the worker itself does not depend on build-time env replacement.
+
+### A note on build warnings
+
+With `output: 'export'`, Next prints warnings that `headers`/redirects are not applied during export. That is expected: the only custom header is the dev-only COOP/COEP block. Production headers come from `public/_headers`, Nginx, Caddy, or Vercel.
 
 ## Project layout
 
 ```
-public/
-  samples/            demo photos (Unsplash, see CREDITS.md)
-  _headers            Cloudflare Pages/Netlify headers
-  privacy.html        privacy note
-  terms.html          terms of use
-  licenses.html       third-party licences
-  og-image.png        1200×630 social card
 src/
-  components/         UI, uploader, quality picker, before/after, result
-  hooks/useRemover.ts state machine + object URL lifecycle
+  app/
+    layout.tsx          metadata, font, JSON-LD, global shell
+    page.tsx            client entry for the remover
+    globals.css         Tailwind 4 + custom styles
+  components/           UI, uploader, quality picker, before/after, result
+  hooks/useRemover.ts   state machine + object URL lifecycle
   lib/
-    models.ts         model table, URLs, sizes, licences
-    image.ts          validation, decode, downscale, download helpers
-    remover.ts        main-thread worker client, cancellation
-    samples.ts        demo image metadata
+    config.ts           NEXT_PUBLIC_* model/runtime URLs
+    models.ts           model table, sizes, licences, URL builder
+    image.ts            validation, decode, downscale, download helpers
+    remover.ts          main-thread worker client, cancellation, configure
+    samples.ts          demo image metadata
   worker/
-    inference.worker.ts  message loop, model fetch, latest-wins queue
-    engine.ts         ORT session lifecycle, WebGPU → WASM fallback
-    pipeline.ts       preprocess → inference → mask → PNG
-    modelCache.ts     Cache Storage + download progress
-    preprocess.ts     RGBA → normalised CHW tensor
-    postprocess.ts    mask normalisation + alpha cleanup
+    inference.worker.ts  message loop, configure, model fetch, latest-wins queue
+    engine.ts            ORT session lifecycle, WebGPU → WASM fallback
+    pipeline.ts          preprocess → inference → mask → PNG
+    modelCache.ts        Cache Storage + download progress
+    preprocess.ts        RGBA → normalised CHW tensor
+    postprocess.ts       mask normalisation + alpha cleanup
+public/
+  samples/              demo photos (Unsplash, see CREDITS.md)
+  _headers              Cloudflare Pages/Netlify headers
+  privacy.html          privacy note
+  terms.html            terms of use
+  licenses.html         third-party licences
+  og-image.png          1200×630 social card
+  ort/                  generated by prepare-assets, gitignored
+  models/               downloaded ONNX weights, gitignored
 tests/
-  app.spec.ts         Playwright end-to-end flow
+  app.spec.ts           Playwright end-to-end flow
 scripts/
-  fetch-models.mjs    downloads the ONNX weights
+  fetch-models.mjs      downloads the ONNX weights
+  prepare-assets.mjs    copies ORT runtime into public/ort
+  clean-external-assets.mjs  removes bundled models/ORT and dead WASM from out/
+  preview.mjs           static preview server with COOP/COEP
 ```
 
 ## Privacy model
@@ -293,16 +319,16 @@ scripts/
 - Images, masks, and results stay in the browser’s memory and object URLs.
 - Models are cached in the browser’s Cache Storage.
 - The static host and the model host see standard request metadata (IP, user agent, URL). They never receive the image.
-- No cookies, analytics, or advertising scripts are included.
+- No first-party cookies, analytics, or advertising scripts are included.
 - `public/privacy.html` and `public/terms.html` are starter legal pages. **Update the contact emails and have them reviewed before launch.** The current placeholders are `privacy@cutora.io` and `hello@cutora.io`.
 
 ## Renaming
 
 The working brand is **Cutora**. To rename:
 
-1. Search and replace `Cutora` / `cutora` in `index.html`, `src/`, `public/*.html`, `public/sitemap.xml`, `public/robots.txt`, and `README.md`.
+1. Search and replace `Cutora` / `cutora` in `src/`, `public/*.html`, `public/sitemap.xml`, `public/robots.txt`, and `README.md`.
 2. Replace `public/favicon.svg` and `public/og-image.png`.
-3. Update the canonical/OG URLs in `index.html` and `public/sitemap.xml`.
+3. Update the metadata URLs in `src/app/layout.tsx` (canonical/OG) and `public/sitemap.xml`.
 4. Update the contact emails in `public/privacy.html` and `public/terms.html`.
 5. Optionally change the `cutora-models-v1` cache name in `src/worker/modelCache.ts`.
 
@@ -333,8 +359,7 @@ Good phase 2 candidates:
 ## Credits
 
 - Demo photos from Unsplash (Unsplash License) — see [`CREDITS.md`](CREDITS.md).
-- Inter typeface, Lucide icons, ONNX Runtime, React, Vite, Tailwind CSS.
+- Inter typeface, Lucide icons, ONNX Runtime, React, Next.js, Tailwind CSS.
 - Models: U-2-Net (Apache-2.0), Silueta (Apache-2.0), BEN2 (MIT).
 
 The project code itself has no license file. Add one if you intend to open-source it.
-# bg-remover

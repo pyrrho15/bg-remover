@@ -1,4 +1,5 @@
 import type { Backend, ModelId } from './models'
+import { MODEL_BASE_URL, ORT_BASE_URL } from './config'
 import { decodeImage } from './image'
 import type { JobStage, WorkerResponse } from '../worker/protocol'
 
@@ -97,6 +98,11 @@ class RemoverClient {
     })
     worker.addEventListener('message', this.onMessage)
     worker.addEventListener('error', this.onWorkerError)
+    worker.postMessage({
+      type: 'configure',
+      modelBase: MODEL_BASE_URL,
+      ortBase: ORT_BASE_URL,
+    })
     this.worker = worker
     return worker
   }

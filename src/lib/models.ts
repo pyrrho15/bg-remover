@@ -18,8 +18,6 @@ export interface ModelSpec {
   credit: string
 }
 
-const envBase = (import.meta.env.VITE_MODEL_BASE_URL as string | undefined)?.trim()
-export const MODEL_BASE_URL = (envBase || `${import.meta.env.BASE_URL}models`).replace(/\/$/, '')
 const MODEL_CACHE_VERSION = 'v1'
 
 export const MODEL_ORDER: ModelId[] = ['fast', 'balanced', 'best']
@@ -72,8 +70,8 @@ export const MODELS: Record<ModelId, ModelSpec> = {
   },
 }
 
-export function modelUrl(spec: ModelSpec): string {
-  return `${MODEL_BASE_URL}/${spec.file}?v=${MODEL_CACHE_VERSION}`
+export function modelUrl(spec: ModelSpec, base = '/models'): string {
+  return `${base.replace(/\/$/, '')}/${spec.file}?v=${MODEL_CACHE_VERSION}`
 }
 
 export function formatModelSize(mb: number): string {

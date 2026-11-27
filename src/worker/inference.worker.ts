@@ -13,11 +13,11 @@ import type {
 
 declare const self: DedicatedWorkerGlobalScope
 
-// Locally the runtime is copied next to the app by vite-plugin-static-copy.
-// In production it can live on a CDN/R2 (Cloudflare Pages rejects files >25 MB).
-const configuredOrtBase = import.meta.env.VITE_ORT_BASE_URL as string | undefined
-const ortBase = configuredOrtBase?.trim() || `${import.meta.env.BASE_URL}ort/`
-ort.env.wasm.wasmPaths = ortBase.endsWith('/') ? ortBase : `${ortBase}/`
+// The main thread configures these before the first job. Locally the runtime
+// is served from /ort/; in production it can live on a CDN/R2.
+let modelBase = '/models'
+let ortBase = '/ort/'
+ort.env.wasm.wasmPaths = ortBase
 ort.env.wasm.numThreads = self.crossOriginIsolated
   ? Math.min(navigator.hardwareConcurrency || 4, 8)
   : 1
@@ -51,7 +51,7 @@ async function preload(modelId: ModelId): Promise<void> {
     // Only warm the HTTP/Cache Storage copy. Creating a session here would
     // race with the first user upload and waste memory if they pick another
     // quality tier.
-    await fetchModel(modelUrl(MODELS[modelId]), () => {}, preloadAbort.signal)
+    await fetchModel(modelUrl(MODELS[modelId], modelBase), () => {}, preloadAbort.signal)
     post({ type: 'preloaded', modelId })
   } catch {
     // Preloading is an optimisation; a failure here is silent.
@@ -73,7 +73,7 @@ async function processJob(req: RemoveRequest): Promise<void> {
 
   try {
     const buffer = await fetchModel(
-      modelUrl(spec),
+      modelUrl(spec, modelBase),
       ({ loaded, total }) => {
         if (alreadyLoaded) return
         const progress = total ? loaded / total : null
@@ -155,6 +155,13 @@ async function drain(): Promise<void> {
 
 self.addEventListener('message', (event: MessageEvent<WorkerRequest>) => {
   const req = event.data
+
+  if (req.type === 'configure') {
+    modelBase = req.modelBase.replace(/\/$/, '')
+    ortBase = req.ortBase.endsWith('/') ? req.ortBase : `${req.ortBase}/`
+    ort.env.wasm.wasmPaths = ortBase
+    return
+  }
 
   if (req.type === 'cancel') {
     if (pending?.id === req.id) {
