@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy — Cutora</title>
+    <meta
+      name="description"
+      content="Cutora processes images locally in your browser. No uploads, no image storage, no account."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/legal.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="inner">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/favicon.svg" alt="" width="34" height="34" />
+          <span>cutora<span class="brand-dot">.</span></span>
+        </a>
+        <nav aria-label="Site">
+          <a href="/">Home</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms</a>
+          <a href="/licenses.html">Licenses</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <p class="eyebrow">Privacy</p>
+      <h1>Your images stay on your device.</h1>
+      <p class="updated">Effective 28 November 2026</p>
+
+      <div class="card">
+        <strong>The short version:</strong> Cutora has no upload endpoint and no image database.
+        Your photo is decoded and processed inside your browser. We never receive the image itself.
+      </div>
+
+      <h2>How processing works</h2>
+      <p>
+        When you choose an image, it is read into memory in your browser, processed by an ONNX
+        segmentation model in a Web Worker, and turned into a transparent PNG blob. The result is
+        downloaded directly from that local blob. The image file and the result are never sent to
+        Cutora's servers.
+      </p>
+
+      <h2>What the network does see</h2>
+      <ul>
+        <li>
+          <strong>The app itself.</strong> The static site is served by a hosting provider, which
+          may keep standard request logs (IP address, user agent, requested URL) for security and
+          abuse prevention.
+        </li>
+        <li>
+          <strong>Model downloads.</strong> The first time you use a quality tier, your browser
+          downloads the model file from our static asset host. That host sees a normal file
+          request. It does not receive your image.
+        </li>
+        <li>
+          <strong>Cached models.</strong> The model is stored in your browser's Cache Storage after
+          the first download, so later visits do not need to download it again.
+        </li>
+      </ul>
+
+      <h2>Cookies and analytics</h2>
+      <p>
+        Cutora does not set first-party cookies, does not use an account system, and does not
+        include third-party analytics or advertising scripts. Fonts and icons are bundled with the
+        site, not loaded from a third-party font service. The hosting provider may set a security
+        cookie or keep request logs for bot protection and abuse prevention.
+      </p>
+
+      <h2>Data you create</h2>
+      <p>
+        The original image, the generated PNG, and the model cache live in your browser's memory or
+        local storage on your device. Clearing the site's data in your browser removes the cached
+        models. Downloaded PNGs are ordinary files on your device.
+      </p>
+
+      <h2>Children</h2>
+      <p>
+        Cutora is a general-purpose image tool and is not directed at children under 13. Because
+        the service does not collect accounts or image data, there is no personal profile to
+        manage.
+      </p>
+
+      <h2>Changes</h2>
+      <p>
+        If this policy changes, the effective date above will be updated. If a future version adds
+        an optional server-side feature, it will be described here before it is enabled.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about privacy can be sent to
+        <a href="mailto:privacy@cutora.io">privacy@cutora.io</a>.
+      </p>
+    </main>
+
+    <footer class="legal-footer">
+      <div class="inner">
+        <span>© 2026 Cutora. All rights reserved.</span>
+        <span><a href="/">Back to the app</a></span>
+      </div>
+    </footer>
+  </body>
+</html>
