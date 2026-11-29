@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   output: 'export',
   reactStrictMode: true,
   agentRules: false,
+  devIndicators: false,
   images: { unoptimized: true },
   // `next dev` supports custom headers; static export does not. Production
   // headers live in public/_headers (Cloudflare/Netlify) or the web server.

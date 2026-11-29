@@ -36,7 +36,8 @@ The Next.js page is a client component. Next handles the shell, metadata, and st
 | Layer | Choice |
 | --- | --- |
 | UI | React 19, Next.js 16 App Router (static export), TypeScript, Tailwind CSS 4 |
-| Icons & font | `lucide-react`, self-hosted Inter Variable |
+| Icons & font | `lucide-react`, self-hosted Crafty Girls (display) and Inter (body) |
+| Animation | Motion (`motion/react`) for the hero arrow |
 | Inference | `onnxruntime-web` 1.31.1, WebGPU → WASM |
 | Models | `u2netp` (Apache-2.0), `silueta` (Apache-2.0), `BEN2` (MIT) |
 | State | React hooks; no global state library |
@@ -86,7 +87,7 @@ npm test
 npm run test:e2e
 ```
 
-The Playwright test uploads `public/samples/portrait.jpg`, verifies that the result has real transparent pixels, downloads the PNG, and upgrades the result from Fast to Balanced. The Best tier is not in the default test because it is a 209 MB download and takes ~40 s on a CPU.
+The Playwright test uploads `tests/fixtures/portrait.jpg`, verifies that the result has real transparent pixels, downloads the PNG, and upgrades the result from Fast to Balanced. The Best tier is not in the default test because it is a 209 MB download and takes ~40 s on a CPU.
 
 ## Models and licences
 
@@ -287,7 +288,6 @@ src/
     models.ts           model table, sizes, licences, URL builder
     image.ts            validation, decode, downscale, download helpers
     remover.ts          main-thread worker client, cancellation, configure
-    samples.ts          demo image metadata
   worker/
     inference.worker.ts  message loop, configure, model fetch, latest-wins queue
     engine.ts            ORT session lifecycle, WebGPU → WASM fallback
@@ -296,7 +296,8 @@ src/
     preprocess.ts        RGBA → normalised CHW tensor
     postprocess.ts       mask normalisation + alpha cleanup
 public/
-  samples/              demo photos (Unsplash, see CREDITS.md)
+  fonts/                self-hosted Crafty Girls + Inter for all pages
+  images/hero.png       taped before/after hero photo (WebP served first)
   _headers              Cloudflare Pages/Netlify headers
   privacy.html          privacy note
   terms.html            terms of use
@@ -306,6 +307,7 @@ public/
   models/               downloaded ONNX weights, gitignored
 tests/
   app.spec.ts           Playwright end-to-end flow
+  fixtures/portrait.jpg test image (Unsplash, see CREDITS.md)
 scripts/
   fetch-models.mjs      downloads the ONNX weights
   prepare-assets.mjs    copies ORT runtime into public/ort
@@ -359,7 +361,7 @@ Good phase 2 candidates:
 ## Credits
 
 - Demo photos from Unsplash (Unsplash License) — see [`CREDITS.md`](CREDITS.md).
-- Inter typeface, Lucide icons, ONNX Runtime, React, Next.js, Tailwind CSS.
+- Crafty Girls and Inter typefaces, Lucide icons, Motion, ONNX Runtime, React, Next.js, Tailwind CSS.
 - Models: U-2-Net (Apache-2.0), Silueta (Apache-2.0), BEN2 (MIT).
 
 The project code itself has no license file. Add one if you intend to open-source it.

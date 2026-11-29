@@ -37,7 +37,7 @@ const ITEMS = [
 
 export function Faq() {
   return (
-    <section id="faq" className="scroll-mt-24 border-t border-slate-200/80 bg-[#fafaf9] py-16 sm:py-24">
+    <section id="faq" className="scroll-mt-24 border-t border-[#e7ded3] bg-[#fbf7f1] py-16 sm:py-24">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700">FAQ</p>

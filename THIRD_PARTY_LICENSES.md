@@ -22,20 +22,22 @@ non-commercial without a separate BRIA commercial licence.
 | React / React DOM | MIT | https://github.com/facebook/react |
 | Next.js | MIT | https://github.com/vercel/next.js |
 | Tailwind CSS | MIT | https://github.com/tailwindlabs/tailwindcss |
+| Motion | MIT | https://github.com/motiondivision/motion |
 | Lucide icons | ISC | https://github.com/lucide-icons/lucide |
-| Inter typeface | SIL Open Font License 1.1 | https://github.com/rsms/inter |
+| Crafty Girls typeface | SIL Open Font License 1.1 | https://fonts.google.com/specimen/Crafty+Girls |
+| Inter typeface | SIL Open Font License 1.1 | https://fonts.google.com/specimen/Inter |
 | tailwind-merge | MIT | https://github.com/dcastil/tailwind-merge |
 | clsx | MIT | https://github.com/lukeed/clsx |
 | TypeScript | Apache-2.0 | https://github.com/microsoft/TypeScript |
 | Vitest | MIT | https://github.com/vitest-dev/vitest |
 | Playwright | Apache-2.0 | https://github.com/microsoft/playwright |
 
-## Demo photos
+## Test fixture photo
 
-The images in `public/samples/` are from Unsplash and are used under the
-[Unsplash License](https://unsplash.com/license) (free for commercial and
-non-commercial use, no attribution required). See [`CREDITS.md`](CREDITS.md)
-for the source URLs.
+The Playwright fixture at `tests/fixtures/portrait.jpg` is from Unsplash and is
+used under the [Unsplash License](https://unsplash.com/license) (free for
+commercial and non-commercial use, no attribution required). See
+[`CREDITS.md`](CREDITS.md) for the source URL.
 
 ## Outputs
 

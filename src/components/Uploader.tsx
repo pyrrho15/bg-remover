@@ -3,23 +3,15 @@ import { CloudUpload, ImagePlus, ShieldCheck, Sparkles } from 'lucide-react'
 import { ACCEPT_ATTRIBUTE, MAX_FILE_BYTES, MAX_INPUT_DIMENSION, formatBytes } from '../lib/image'
 import { cn } from '../lib/cn'
 
-export interface SampleImage {
-  src: string
-  label: string
-  fileName: string
-}
-
 interface UploaderProps {
   onFile: (file: File) => void
-  samples?: SampleImage[]
   fastReady?: boolean
   disabled?: boolean
 }
 
-export function Uploader({ onFile, samples = [], fastReady, disabled }: UploaderProps) {
+export function Uploader({ onFile, fastReady, disabled }: UploaderProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const [dragging, setDragging] = useState(false)
-  const [sampleError, setSampleError] = useState<string | null>(null)
 
   const openPicker = useCallback(() => {
     if (!disabled) inputRef.current?.click()
@@ -128,8 +120,8 @@ export function Uploader({ onFile, samples = [], fastReady, disabled }: Uploader
             or click to browse · paste from your clipboard
           </p>
 
-          <span className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-slate-900 px-6 text-sm font-medium text-white shadow-sm transition group-hover:bg-slate-800">
-            <ImagePlus className="size-4" />
+          <span className="liquid-glass mt-6 inline-flex h-11 items-center gap-2 rounded-full px-6 text-sm font-semibold text-slate-900 backdrop-blur-xl backdrop-saturate-150 transition duration-300 group-hover:-translate-y-0.5">
+            <ImagePlus className="size-4 text-emerald-600" />
             Choose image
           </span>
 
@@ -159,48 +151,6 @@ export function Uploader({ onFile, samples = [], fastReady, disabled }: Uploader
           </span>
         )}
       </div>
-
-      {samples.length > 0 && (
-        <div className="mt-6 border-t border-slate-100 pt-5">
-          <p className="text-xs font-medium uppercase tracking-[0.14em] text-slate-500">
-            No image handy? Try a sample
-          </p>
-          <div className="mt-3 flex flex-wrap gap-3">
-            {samples.map((sample) => (
-              <button
-                key={sample.src}
-                type="button"
-                onClick={async (event) => {
-                  event.stopPropagation()
-                  setSampleError(null)
-                  try {
-                    const response = await fetch(sample.src)
-                    if (!response.ok) throw new Error(`HTTP ${response.status}`)
-                    const blob = await response.blob()
-                    onFile(
-                      new File([blob], sample.fileName, {
-                        type: blob.type || 'image/jpeg',
-                      }),
-                    )
-                  } catch {
-                    setSampleError('That sample could not be loaded. Please choose a file instead.')
-                  }
-                }}
-                className="group/sample flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white p-1.5 pr-3 text-left transition hover:border-emerald-300 hover:bg-emerald-50/50"
-              >
-                <img
-                  src={sample.src}
-                  alt=""
-                  className="size-10 rounded-lg object-cover"
-                  loading="lazy"
-                />
-                <span className="text-xs font-medium text-slate-700">{sample.label}</span>
-              </button>
-            ))}
-          </div>
-          {sampleError && <p className="mt-2 text-xs text-amber-700">{sampleError}</p>}
-        </div>
-      )}
     </div>
   )
 }

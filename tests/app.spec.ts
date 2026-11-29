@@ -3,14 +3,16 @@ import { expect, test } from '@playwright/test'
 test('landing page presents the uploader and quality options', async ({ page }) => {
   await page.goto('/')
 
-  await expect(page.getByRole('heading', { level: 1 })).toContainText(
-    'Remove image backgrounds',
-  )
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Remove Background')
   await expect(page.getByTestId('file-input')).toHaveCount(1)
   await expect(page.getByTestId('quality-fast')).toHaveAttribute('aria-checked', 'true')
   await expect(page.getByTestId('quality-balanced')).toBeVisible()
   await expect(page.getByTestId('quality-best')).toBeVisible()
-  await expect(page.getByText('100% private', { exact: false }).first()).toBeVisible()
+  await expect(page.getByText('No uploads', { exact: true }).first()).toBeVisible()
+  await expect(page.getByText('Try a sample', { exact: false })).toHaveCount(0)
+  await expect(
+    page.locator('header').getByRole('link', { name: /Remove background/i }),
+  ).toHaveCount(0)
 })
 
 test('rejects an unsupported file without starting a job', async ({ page }) => {
@@ -33,7 +35,7 @@ test('removes a background, downloads a transparent PNG, and enhances', async ({
   })
 
   await page.goto('/')
-  await page.getByTestId('file-input').setInputFiles('public/samples/portrait.jpg')
+  await page.getByTestId('file-input').setInputFiles('tests/fixtures/portrait.jpg')
 
   const resultImage = page.getByTestId('result-image')
   await expect(resultImage).toBeVisible({ timeout: 120_000 })

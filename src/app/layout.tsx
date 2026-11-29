@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next'
-import '@fontsource-variable/inter'
 import './globals.css'
 
 const title = 'Cutora — Remove image backgrounds in your browser'
@@ -77,7 +76,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>
+      <body suppressHydrationWarning>
         {children}
         <noscript>
           <div

@@ -1,8 +1,24 @@
 @import 'tailwindcss';
 
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Crafty Girls';
+  src: url('/fonts/crafty-girls.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 @theme {
-  --font-sans:
-    'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-crafty: 'Crafty Girls', cursive;
 }
 
 @layer base {
@@ -11,8 +27,8 @@
   }
 
   body {
-    @apply bg-[#fafaf9] text-slate-900 antialiased;
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    @apply bg-[#fbf7f1] text-slate-900 antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   ::selection {
@@ -53,10 +69,124 @@
 
   .fine-grid {
     background-image:
-      linear-gradient(to right, rgb(15 23 42 / 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(15 23 42 / 0.04) 1px, transparent 1px);
-    background-size: 44px 44px;
-    mask-image: linear-gradient(to bottom, black, transparent 78%);
+      linear-gradient(to right, rgb(15 23 42 / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(15 23 42 / 0.07) 1px, transparent 1px);
+    background-size: 88px 88px;
+    mask-image: linear-gradient(to bottom, black 68%, transparent 96%);
+  }
+
+  .tape {
+    position: absolute;
+    top: -18px;
+    width: 132px;
+    height: 40px;
+    opacity: 1;
+    box-shadow: 0 4px 9px rgb(15 23 42 / 0.16);
+    clip-path: polygon(
+      0% 0%,
+      100% 0%,
+      93% 10%,
+      100% 20%,
+      93% 30%,
+      100% 40%,
+      93% 50%,
+      100% 60%,
+      93% 70%,
+      100% 80%,
+      93% 90%,
+      100% 100%,
+      0% 100%,
+      7% 90%,
+      0% 80%,
+      7% 70%,
+      0% 60%,
+      7% 50%,
+      0% 40%,
+      7% 30%,
+      0% 20%,
+      7% 10%,
+      0% 0%
+    );
+    background-image:
+      linear-gradient(90deg, rgb(255 255 255 / 0.22) 1px, transparent 1px),
+      linear-gradient(180deg, rgb(255 255 255 / 0.28), transparent);
+    background-size:
+      8px 100%,
+      100% 100%;
+  }
+
+  .tape-left {
+    left: -26px;
+    background-color: rgb(191 219 254 / 0.9);
+    transform: rotate(-17deg);
+  }
+
+  .tape-right {
+    right: -26px;
+    background-color: rgb(253 230 138 / 0.92);
+    transform: rotate(15deg);
+  }
+
+  .tape-bottom {
+    top: auto;
+    bottom: -20px;
+    left: 50%;
+    width: 150px;
+    height: 42px;
+    background-color: rgb(251 207 232 / 0.9);
+    transform: translateX(-50%) rotate(-2deg);
+  }
+
+  .glass-pill {
+    background:
+      linear-gradient(180deg, rgb(15 23 42 / 0.88), rgb(15 23 42 / 0.72)),
+      radial-gradient(120% 160% at 22% 0%, rgb(255 255 255 / 0.08), transparent 62%);
+    border: 1px solid rgb(255 255 255 / 0.16);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.14),
+      inset 0 -1px 0 rgb(2 6 23 / 0.35),
+      0 24px 60px -24px rgb(2 6 23 / 0.7);
+  }
+
+  .liquid-glass {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.72);
+    background:
+      linear-gradient(135deg, rgb(255 255 255 / 0.86), rgb(255 255 255 / 0.42)),
+      radial-gradient(120% 150% at 18% 0%, rgb(255 255 255 / 0.98), transparent 55%),
+      linear-gradient(135deg, rgb(209 250 229 / 0.55), rgb(255 255 255 / 0.25));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.92),
+      inset 0 -1px 0 rgb(15 23 42 / 0.08),
+      0 12px 28px -14px rgb(15 23 42 / 0.38);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+  }
+
+  .liquid-glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgb(255 255 255 / 0.68) 45%,
+      transparent 70%
+    );
+    transform: translateX(-130%);
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .group:hover .liquid-glass::after {
+    transform: translateX(130%);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .liquid-glass {
+      background: rgb(255 255 255 / 0.94);
+    }
   }
 }
 

@@ -1,19 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { CircleAlert, RotateCcw, ShieldCheck, X } from 'lucide-react'
+import { CircleAlert, RotateCcw, X } from 'lucide-react'
 import type { RemoverState } from '../hooks/useRemover'
 import type { ModelId } from '../lib/models'
-import { MAX_FILE_BYTES, MAX_INPUT_DIMENSION, formatBytes } from '../lib/image'
 import { ProcessingCard } from './ProcessingCard'
 import { QualityPicker } from './QualityPicker'
 import { ResultView } from './ResultView'
-import { Uploader, type SampleImage } from './Uploader'
+import { Uploader } from './Uploader'
 
 interface RemoverCardProps {
   remover: RemoverState
-  samples?: SampleImage[]
 }
 
-export function RemoverCard({ remover, samples }: RemoverCardProps) {
+export function RemoverCard({ remover }: RemoverCardProps) {
   const [modelId, setModelId] = useState<ModelId>('fast')
   const cardRef = useRef<HTMLDivElement>(null)
   const previousPhase = useRef(remover.phase)
@@ -46,11 +44,7 @@ export function RemoverCard({ remover, samples }: RemoverCardProps) {
   }, [remover.phase])
 
   return (
-    <div
-      ref={cardRef}
-      id="remover"
-      className="relative mx-auto w-full max-w-3xl scroll-mt-24"
-    >
+    <div ref={cardRef} className="relative mx-auto w-full max-w-3xl scroll-mt-28">
       <div className="pointer-events-none absolute -inset-x-8 -top-10 h-48 rounded-[50%] bg-emerald-300/20 blur-3xl" />
 
       <div className="relative rounded-[2rem] border border-slate-200/90 bg-white p-3 shadow-[0_30px_80px_-32px_rgb(15_23_42/0.28)] sm:p-5">
@@ -112,7 +106,6 @@ export function RemoverCard({ remover, samples }: RemoverCardProps) {
           <>
             <Uploader
               onFile={onFile}
-              samples={samples}
               fastReady={remover.fastReady}
               disabled={isBusy}
             />
@@ -124,19 +117,6 @@ export function RemoverCard({ remover, samples }: RemoverCardProps) {
             />
           </>
         )}
-      </div>
-
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] text-slate-500">
-        <span className="inline-flex items-center gap-1.5">
-          <ShieldCheck className="size-3.5 text-emerald-600" />
-          100% local processing
-        </span>
-        <span className="size-1 rounded-full bg-slate-300" />
-        <span>JPG, PNG or WebP</span>
-        <span className="size-1 rounded-full bg-slate-300" />
-        <span>Up to {formatBytes(MAX_FILE_BYTES)}</span>
-        <span className="size-1 rounded-full bg-slate-300" />
-        <span>Max {MAX_INPUT_DIMENSION}px</span>
       </div>
     </div>
   )

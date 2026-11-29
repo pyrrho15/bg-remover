@@ -1,21 +1,26 @@
 # Credits
 
-## Demo photos
+## Test fixture
 
-The "Try a sample" images are from [Unsplash](https://unsplash.com/license) and are used
-under the Unsplash License (free for commercial and non-commercial use, no attribution
-required). They are included here to make the tool easy to try without uploading a
-personal photo.
+The Playwright test uses a portrait photo from
+[Unsplash](https://unsplash.com/license). It is covered by the Unsplash License
+(free for commercial and non-commercial use, no attribution required) and lives
+at `tests/fixtures/portrait.jpg`.
 
 - Portrait: `https://images.unsplash.com/photo-1494790108377-be9c29b29330`
-- Watch: `https://images.unsplash.com/photo-1523275335684-37898b6baf30`
-- Dog: `https://images.unsplash.com/photo-1552053831-71594a27632d`
 
-If you replace these with your own images, update `src/lib/samples.ts` and this file.
+The `public/og-image.png` social card was generated from a cutout of this photo.
+
+## Hero image
+
+`public/images/hero.png` is a project asset supplied by the site owner for the hero
+"taped photo" composition.
 
 ## Fonts and icons
 
-- Inter by Rasmus Andersson — SIL Open Font License 1.1, self-hosted via `@fontsource-variable/inter`.
+- [Crafty Girls](https://fonts.google.com/specimen/Crafty+Girls) and
+  [Inter](https://fonts.google.com/specimen/Inter) — SIL Open Font License 1.1,
+  self-hosted from Google Fonts in `public/fonts/`.
 - Lucide icons — ISC License.
 
 ## Models
