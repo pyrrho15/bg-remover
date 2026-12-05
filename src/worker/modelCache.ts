@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cutora-models-v1'
+const CACHE_NAME = 'picel-models-v1'
 
 export interface ModelProgress {
   loaded: number

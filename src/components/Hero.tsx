@@ -11,7 +11,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-28 sm:pt-32"
+      className="relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-36 sm:pt-32"
     >
       <div className="hero-glow pointer-events-none absolute inset-0 -z-10" />
       <div className="fine-grid pointer-events-none absolute inset-0 -z-10" />

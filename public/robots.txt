@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cutora.io/sitemap.xml
+Sitemap: https://picel.io/sitemap.xml

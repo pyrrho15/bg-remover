@@ -19,16 +19,15 @@ export default function App() {
 
         <section
           id="remover"
-          className="scroll-mt-24 overflow-hidden border-t border-[#e7ded3] bg-white py-16 sm:py-24"
+          className="scroll-mt-24 flex min-h-screen flex-col justify-center overflow-hidden border-t border-[#e7ded3] bg-white py-16 sm:py-24"
         >
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
             <div className="mx-auto mb-8 max-w-2xl text-center">
-              <p className="font-crafty text-2xl text-emerald-600">your turn</p>
-              <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-slate-950 sm:text-4xl">
-                Try it on your own photo.
+              <h2 className="font-crafty text-[2.35rem] font-normal leading-[1.05] tracking-normal text-slate-950 sm:text-5xl lg:text-6xl">
+                Your turn, try it
               </h2>
-              <p className="mt-3 text-sm leading-6 text-slate-600">
-                Drop an image. The model runs locally — no uploads, no account.
+              <p className="mx-auto mt-4 max-w-xl font-sans text-base leading-7 text-slate-500 sm:mt-6 sm:text-md sm:leading-8">
+                Drop your image and see the magic.
               </p>
             </div>
             <RemoverCard remover={remover} />

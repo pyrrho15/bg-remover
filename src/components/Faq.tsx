@@ -3,10 +3,10 @@ import { ChevronDown } from 'lucide-react'
 const ITEMS = [
   {
     q: 'Are my images uploaded anywhere?',
-    a: 'No. Cutora is a static site with no upload endpoint. Your image is decoded in the browser, processed in a Web Worker, and turned into a local blob. The image file never leaves your device.',
+    a: 'No. Picel is a static site with no upload endpoint. Your image is decoded in the browser, processed in a Web Worker, and turned into a local blob. The image file never leaves your device.',
   },
   {
-    q: 'Is Cutora free to use?',
+    q: 'Is Picel free to use?',
     a: 'Yes — you can remove backgrounds and download transparent PNGs without creating an account. The quality models are downloaded by your browser and cached locally, so there is no per-image server cost.',
   },
   {

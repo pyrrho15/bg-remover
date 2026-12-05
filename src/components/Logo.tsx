@@ -31,7 +31,7 @@ export function Logo({ className, tone = 'default' }: LogoProps) {
           light ? 'text-white' : 'text-slate-900',
         )}
       >
-        cutora<span className={light ? 'text-emerald-400' : 'text-emerald-500'}>.</span>
+        Picel
       </span>
     </span>
   )

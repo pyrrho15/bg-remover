@@ -81,5 +81,5 @@ createServer(async (req, res) => {
     res.end('Not found')
   }
 }).listen(port, () => {
-  console.log(`Cutora preview: http://localhost:${port}`)
+  console.log(`Picel preview: http://localhost:${port}`)
 })

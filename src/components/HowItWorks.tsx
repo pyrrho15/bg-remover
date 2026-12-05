@@ -127,7 +127,7 @@ export function HowItWorks() {
                 Your photos never leave this tab.
               </h2>
               <p className="mt-3 max-w-xl text-sm leading-6 text-slate-300">
-                Cutora is a static website with no upload endpoint. The model runs in a Web Worker
+                Picel is a static website with no upload endpoint. The model runs in a Web Worker
                 on your GPU or CPU, and the result is created as a local blob. There is no account,
                 no image database, and no server-side history to delete.
               </p>

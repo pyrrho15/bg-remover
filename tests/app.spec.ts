@@ -68,7 +68,7 @@ test('removes a background, downloads a transparent PNG, and enhances', async ({
   const downloadPromise = page.waitForEvent('download')
   await page.getByTestId('download-button').click()
   const download = await downloadPromise
-  expect(download.suggestedFilename()).toBe('cutora-portrait.png')
+  expect(download.suggestedFilename()).toBe('picel-portrait.png')
 
   await page.getByTestId('enhance-balanced').click()
   await expect(page.getByTestId('model-badge')).toContainText('Balanced', {
