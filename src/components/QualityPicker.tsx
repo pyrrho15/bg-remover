@@ -28,12 +28,12 @@ export function QualityPicker({ value, onChange, disabled, fastReady }: QualityP
     <div className="mt-5 border-t border-slate-100 pt-5">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <p className="text-sm font-semibold text-slate-900">Quality</p>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="text-lg font-semibold text-slate-900 sm:text-xl">Quality</p>
+          <p className="mt-1 text-sm text-slate-500">
             Each model downloads once, then stays cached on this device.
           </p>
         </div>
-        <p className="text-xs font-medium text-slate-500">
+        <p className="text-sm font-medium text-slate-500">
           {formatModelSize(selected.sizeMB)} · {selected.license}
         </p>
       </div>
@@ -59,7 +59,7 @@ export function QualityPicker({ value, onChange, disabled, fastReady }: QualityP
               data-testid={`quality-${id}`}
               onClick={() => onChange(id)}
               className={cn(
-                'relative flex items-start gap-3 rounded-xl border p-3 text-left transition',
+                'relative flex items-center gap-3 rounded-xl border p-3 text-left transition',
                 active
                   ? 'border-emerald-500 bg-emerald-50/70 ring-1 ring-emerald-500'
                   : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50',
@@ -68,26 +68,25 @@ export function QualityPicker({ value, onChange, disabled, fastReady }: QualityP
             >
               <span
                 className={cn(
-                  'mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg',
+                  'grid size-10 shrink-0 place-items-center rounded-lg sm:size-12',
                   active ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-600',
                 )}
               >
-                <Icon className="size-4" />
+                <Icon className="size-4 sm:size-5" />
               </span>
 
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-1.5">
-                  <span className="text-sm font-semibold text-slate-900">{model.name}</span>
+                  <span className="font-crafty text-xl leading-none text-slate-900 sm:text-xl">
+                    {model.name}
+                  </span>
                   {ready && (
                     <span className="rounded-full bg-emerald-100 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-emerald-700">
                       Ready
                     </span>
                   )}
                 </span>
-                <span className="mt-0.5 block text-[11px] leading-4 text-slate-500">
-                  {model.tagline}
-                </span>
-                <span className="mt-1 block text-[10px] font-medium uppercase tracking-wide text-slate-500">
+                <span className="mt-1 block font-sans text-xs font-medium text-slate-500 sm:text-sm">
                   {BADGES[id]} · {formatModelSize(model.sizeMB)}
                 </span>
               </span>
@@ -102,12 +101,7 @@ export function QualityPicker({ value, onChange, disabled, fastReady }: QualityP
         })}
       </div>
 
-      {value === 'best' && (
-        <p className="mt-2.5 text-[11px] leading-4 text-slate-500">
-          Best downloads {formatModelSize(MODELS.best.sizeMB)}. WebGPU is strongly recommended;
-          on a CPU it can take several seconds per image and may not work on older phones.
-        </p>
-      )}
+
     </div>
   )
 }

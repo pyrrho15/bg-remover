@@ -1,10 +1,10 @@
-# Picel
+# Picxel
 
 A privacy-first, **100% in-browser** background remover. Drop in an image, get a clean transparent PNG, download it. The image is never uploaded.
 
-![Picel — remove image backgrounds in your browser](public/og-image.png)
+![Picxel — remove image backgrounds in your browser](public/og-image.png)
 
-> **Working name:** Picel. The `picel.io` URLs are placeholders — update them when you choose a domain.
+> **Working name:** Picxel. The `picxel.io` URLs are placeholders — update them when you choose a domain.
 
 ## What phase 1 includes
 
@@ -121,7 +121,7 @@ Cloudflare Pages has a **25 MB per-file limit**, and the ONNX models plus the OR
 
 ```bash
 npx wrangler login
-npx wrangler r2 bucket create picel-assets
+npx wrangler r2 bucket create picxel-assets
 ```
 
 2. Upload the models and runtime files (run `npm run models` first):
@@ -129,7 +129,7 @@ npx wrangler r2 bucket create picel-assets
 ```bash
 # Models
 for f in public/models/*.onnx; do
-  npx wrangler r2 object put "picel-assets/models/$(basename "$f")" \
+  npx wrangler r2 object put "picxel-assets/models/$(basename "$f")" \
     --file="$f" \
     --content-type="application/octet-stream" \
     --cache-control="public, max-age=31536000, immutable"
@@ -146,7 +146,7 @@ for f in \
 do
   ct="application/wasm"
   case "$f" in *.mjs) ct="text/javascript" ;; esac
-  npx wrangler r2 object put "picel-assets/ort/$f" \
+  npx wrangler r2 object put "picxel-assets/ort/$f" \
     --file="node_modules/onnxruntime-web/dist/$f" \
     --content-type="$ct" \
     --cache-control="public, max-age=31536000, immutable"
@@ -218,7 +218,7 @@ Cross-Origin-Embedder-Policy: credentialless
 server {
     listen 443 ssl;
     server_name example.com;
-    root /srv/picel/out;
+    root /srv/picxel/out;
     index index.html;
 
     add_header Cross-Origin-Opener-Policy "same-origin" always;
@@ -241,7 +241,7 @@ server {
 
 ```caddy
 example.com {
-    root * /srv/picel/out
+    root * /srv/picxel/out
     encode zstd gzip
     header Cross-Origin-Opener-Policy same-origin
     header Cross-Origin-Embedder-Policy credentialless
@@ -322,19 +322,19 @@ scripts/
 - Models are cached in the browser’s Cache Storage.
 - The static host and the model host see standard request metadata (IP, user agent, URL). They never receive the image.
 - No first-party cookies, analytics, or advertising scripts are included.
-- `public/privacy.html` and `public/terms.html` are starter legal pages. **Update the contact emails and have them reviewed before launch.** The current placeholders are `privacy@picel.io` and `hello@picel.io`.
+- `public/privacy.html` and `public/terms.html` are starter legal pages. **Update the contact emails and have them reviewed before launch.** The current placeholders are `privacy@picxel.io` and `hello@picxel.io`.
 
 ## Renaming
 
-The working brand is **Picel**. To rename:
+The working brand is **Picxel**. To rename:
 
-1. Search and replace `Picel` / `picel` in `src/`, `public/*.html`, `public/sitemap.xml`, `public/robots.txt`, and `README.md`.
+1. Search and replace `Picxel` / `picxel` in `src/`, `public/*.html`, `public/sitemap.xml`, `public/robots.txt`, and `README.md`.
 2. Replace `public/favicon.svg` and `public/og-image.png`.
 3. Update the metadata URLs in `src/app/layout.tsx` (canonical/OG) and `public/sitemap.xml`.
 4. Update the contact emails in `public/privacy.html` and `public/terms.html`.
-5. Optionally change the `picel-models-v1` cache name in `src/worker/modelCache.ts`.
+5. Optionally change the `picxel-models-v1` cache name in `src/worker/modelCache.ts`.
 
-The name and `picel.io` domain are placeholders; check domain availability and
+The name and `picxel.io` domain are placeholders; check domain availability and
 trademark clearance before you launch commercially.
 
 ## Known limits & phase 2 ideas

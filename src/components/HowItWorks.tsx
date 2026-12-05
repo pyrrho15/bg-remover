@@ -57,7 +57,7 @@ const FEATURES = [
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="scroll-mt-24 border-t border-slate-200/80 bg-white py-16 sm:py-24">
+    <section id="how-it-works" className="scroll-mt-24 border-t border-slate-200/80 py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700">
@@ -127,7 +127,7 @@ export function HowItWorks() {
                 Your photos never leave this tab.
               </h2>
               <p className="mt-3 max-w-xl text-sm leading-6 text-slate-300">
-                Picel is a static website with no upload endpoint. The model runs in a Web Worker
+                Picxel is a static website with no upload endpoint. The model runs in a Web Worker
                 on your GPU or CPU, and the result is created as a local blob. There is no account,
                 no image database, and no server-side history to delete.
               </p>

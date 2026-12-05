@@ -3,10 +3,10 @@ import { ChevronDown } from 'lucide-react'
 const ITEMS = [
   {
     q: 'Are my images uploaded anywhere?',
-    a: 'No. Picel is a static site with no upload endpoint. Your image is decoded in the browser, processed in a Web Worker, and turned into a local blob. The image file never leaves your device.',
+    a: 'No. Picxel is a static site with no upload endpoint. Your image is decoded in the browser, processed in a Web Worker, and turned into a local blob. The image file never leaves your device.',
   },
   {
-    q: 'Is Picel free to use?',
+    q: 'Is Picxel free to use?',
     a: 'Yes — you can remove backgrounds and download transparent PNGs without creating an account. The quality models are downloaded by your browser and cached locally, so there is no per-image server cost.',
   },
   {
@@ -37,7 +37,7 @@ const ITEMS = [
 
 export function Faq() {
   return (
-    <section id="faq" className="scroll-mt-24 border-t border-[#e7ded3] bg-[#fbf7f1] py-16 sm:py-24">
+    <section id="faq" className="scroll-mt-24 border-t border-[#e7ded3] py-16 sm:py-24">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700">FAQ</p>

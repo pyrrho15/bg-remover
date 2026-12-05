@@ -44,10 +44,11 @@ export function RemoverCard({ remover }: RemoverCardProps) {
   }, [remover.phase])
 
   return (
-    <div ref={cardRef} className="relative mx-auto w-full max-w-3xl scroll-mt-28">
-      <div className="pointer-events-none absolute -inset-x-8 -top-10 h-48 rounded-[50%] bg-emerald-300/20 blur-3xl" />
-
-      <div className="relative rounded-[2rem] border border-slate-200/90 bg-white p-3 shadow-[0_30px_80px_-32px_rgb(15_23_42/0.28)] sm:p-5">
+    <div
+      ref={cardRef}
+      className="relative mx-auto w-full max-w-3xl -rotate-[0.25deg] scroll-mt-28"
+    >
+      <div className="relative rounded-[1.75rem] border border-[#e7ded3] bg-[#fffdf8] p-3 shadow-[0_30px_70px_-28px_rgb(15_23_42/0.35)] sm:p-5">
         {!showResult && remover.error && (
           <div
             role="alert"
@@ -118,6 +119,10 @@ export function RemoverCard({ remover }: RemoverCardProps) {
           </>
         )}
       </div>
+
+      <span className="tape tape-left" aria-hidden="true" />
+      <span className="tape tape-right" aria-hidden="true" />
+      <span className="tape tape-bottom" aria-hidden="true" />
     </div>
   )
 }

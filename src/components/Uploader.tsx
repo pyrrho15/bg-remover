@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { CloudUpload, ImagePlus, ShieldCheck, Sparkles } from 'lucide-react'
+import { CloudUpload, ShieldCheck, Sparkles } from 'lucide-react'
 import { ACCEPT_ATTRIBUTE, MAX_FILE_BYTES, MAX_INPUT_DIMENSION, formatBytes } from '../lib/image'
 import { cn } from '../lib/cn'
 
@@ -103,8 +103,6 @@ export function Uploader({ onFile, fastReady, disabled }: UploaderProps) {
           disabled && 'pointer-events-none opacity-60',
         )}
       >
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(45%_45%_at_50%_0%,rgb(16_185_129/0.08),transparent_70%)]" />
-
         <div className="relative flex flex-col items-center">
           <div className="relative grid size-16 place-items-center rounded-2xl border border-slate-200 bg-white text-slate-700 shadow-[0_12px_30px_-16px_rgb(15_23_42/0.35)] transition-transform group-hover:-translate-y-0.5">
             <CloudUpload className="size-7" strokeWidth={1.8} />
@@ -113,19 +111,14 @@ export function Uploader({ onFile, fastReady, disabled }: UploaderProps) {
             </span>
           </div>
 
-          <h2 className="mt-6 text-xl font-semibold tracking-[-0.025em] text-slate-900 sm:text-2xl">
+          <h2 className="mt-6 font-crafty text-2xl font-normal leading-tight text-slate-900 sm:text-3xl">
             Drop an image here
           </h2>
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 font-sans text-sm text-slate-500">
             or click to browse · paste from your clipboard
           </p>
 
-          <span className="liquid-glass mt-6 inline-flex h-11 items-center gap-2 rounded-full px-6 text-sm font-semibold text-slate-900 backdrop-blur-xl backdrop-saturate-150 transition duration-300 group-hover:-translate-y-0.5">
-            <ImagePlus className="size-4 text-emerald-600" />
-            Choose image
-          </span>
-
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-[11px] font-medium text-slate-500">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2 font-sans text-xs font-medium text-slate-500">
             <span className="rounded-full border border-slate-200 bg-white px-2.5 py-1">JPG</span>
             <span className="rounded-full border border-slate-200 bg-white px-2.5 py-1">PNG</span>
             <span className="rounded-full border border-slate-200 bg-white px-2.5 py-1">WebP</span>

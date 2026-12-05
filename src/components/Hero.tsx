@@ -14,7 +14,6 @@ export function Hero() {
       className="relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-36 sm:pt-32"
     >
       <div className="hero-glow pointer-events-none absolute inset-0 -z-10" />
-      <div className="fine-grid pointer-events-none absolute inset-0 -z-10" />
 
       <div className="mx-auto grid w-full max-w-[85rem] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div className="animate-fade-up mx-auto max-w-2xl text-center lg:mx-0 lg:text-left">

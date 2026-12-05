@@ -31,7 +31,7 @@ export function Logo({ className, tone = 'default' }: LogoProps) {
           light ? 'text-white' : 'text-slate-900',
         )}
       >
-        Picel
+        Picxel
       </span>
     </span>
   )

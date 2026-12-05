@@ -5,7 +5,7 @@ export function Header() {
     <header className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-3 sm:top-6">
       <div className="pointer-events-auto flex w-full max-w-3xl flex-col justify-between gap-2 rounded-[1.75rem] border border-[#e7ded3] bg-white py-2 pl-7 pr-6 shadow-[0_18px_40px_-28px_rgb(15_23_42/0.35)] sm:h-16 sm:flex-row sm:items-center sm:gap-4 sm:rounded-full sm:py-0 sm:pl-5 sm:pr-8">
         <div className="flex items-center justify-between">
-          <a href="#top" aria-label="Picel home" className="rounded-full">
+          <a href="#top" aria-label="Picxel home" className="rounded-full">
             <Logo />
           </a>
         </div>

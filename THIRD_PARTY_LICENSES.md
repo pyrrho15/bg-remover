@@ -1,6 +1,6 @@
 # Third-party licences
 
-This is a summary of the third-party components used by Picel. The full licence
+This is a summary of the third-party components used by Picxel. The full licence
 text for each component is available at the linked upstream project.
 
 ## Models

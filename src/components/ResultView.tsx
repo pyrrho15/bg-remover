@@ -39,7 +39,7 @@ export function ResultView({ remover }: ResultViewProps) {
 
   const model = MODELS[result.modelId]
   const upgrades = upgradesFor(result.modelId)
-  const filename = `picel-${fileBaseName(remover.fileName ?? 'image')}.png`
+  const filename = `picxel-${fileBaseName(remover.fileName ?? 'image')}.png`
   const percent =
     remover.status?.progress === null || remover.status?.progress === undefined
       ? null

@@ -89,10 +89,6 @@ a:hover {
   border-radius: 10px;
 }
 
-.brand-dot {
-  color: var(--brand);
-}
-
 nav {
   display: flex;
   gap: 18px;

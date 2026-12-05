@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
-const title = 'Picel — Remove image backgrounds in your browser'
+const title = 'Picxel — Remove image backgrounds in your browser'
 const description =
-  'Remove image backgrounds in seconds and download transparent PNGs. Picel runs 100% in your browser — no uploads, no account, no image storage.'
+  'Remove image backgrounds in seconds and download transparent PNGs. Picxel runs 100% in your browser — no uploads, no account, no image storage.'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://picel.io'),
+  metadataBase: new URL('https://picxel.io'),
   title,
   description,
-  applicationName: 'Picel',
+  applicationName: 'Picxel',
   category: 'MultimediaApplication',
   alternates: { canonical: '/' },
   icons: {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   openGraph: {
     type: 'website',
-    siteName: 'Picel',
+    siteName: 'Picxel',
     url: '/',
     title,
     description,
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Picel — remove image backgrounds locally',
+        alt: 'Picxel — remove image backgrounds locally',
       },
     ],
   },
@@ -48,8 +48,8 @@ export const viewport: Viewport = {
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
-  name: 'Picel',
-  url: 'https://picel.io/',
+  name: 'Picxel',
+  url: 'https://picxel.io/',
   applicationCategory: 'MultimediaApplication',
   operatingSystem: 'Any',
   browserRequirements:
@@ -87,7 +87,7 @@ export default function RootLayout({
               fontFamily: 'system-ui, sans-serif',
             }}
           >
-            <h1>Picel needs JavaScript</h1>
+            <h1>Picxel needs JavaScript</h1>
             <p>
               Background removal runs locally in your browser, so JavaScript must be enabled. No
               image is ever uploaded.
