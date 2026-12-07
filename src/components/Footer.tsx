@@ -8,7 +8,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.6fr_1fr_1fr] md:py-16">
         <div className="max-w-sm">
           <Logo />
-          <p className="mt-4 text-sm leading-6 text-slate-600">
+          <p className="mt-4 text-sm leading-6 text-slate-500">
             Remove backgrounds from photos without sending them anywhere. Picxel runs entirely in
             your browser.
           </p>

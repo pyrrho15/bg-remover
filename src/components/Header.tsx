@@ -20,6 +20,9 @@ export function Header() {
           <a href="#how-it-works" className="whitespace-nowrap transition hover:text-slate-950">
             How it works
           </a>
+          <a href="#features" className="whitespace-nowrap transition hover:text-slate-950">
+            Features
+          </a>
           <a href="#faq" className="whitespace-nowrap transition hover:text-slate-950">
             FAQ
           </a>

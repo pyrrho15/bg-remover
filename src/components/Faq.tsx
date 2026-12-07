@@ -1,4 +1,8 @@
+'use client'
+
 import { ChevronDown } from 'lucide-react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { useState } from 'react'
 
 const ITEMS = [
   {
@@ -35,36 +39,103 @@ const ITEMS = [
   },
 ]
 
+function FaqItem({
+  item,
+  index,
+  isOpen,
+  onToggle,
+  reduceMotion,
+}: {
+  item: (typeof ITEMS)[number]
+  index: number
+  isOpen: boolean
+  onToggle: () => void
+  reduceMotion: boolean
+}) {
+  const panelId = `faq-panel-${index}`
+
+  return (
+    <div className="py-1">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={isOpen}
+        aria-controls={panelId}
+        className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-lg py-4 text-left font-sans text-base font-medium text-slate-900 transition-colors hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+      >
+        {item.q}
+        <motion.span
+          aria-hidden="true"
+          animate={{ rotate: isOpen ? 180 : 0 }}
+          transition={
+            reduceMotion
+              ? { duration: 0 }
+              : { type: 'spring', stiffness: 280, damping: 22, mass: 0.7 }
+          }
+          className="grid size-7 shrink-0 place-items-center rounded-full border border-slate-200 bg-white/60 text-slate-500"
+        >
+          <ChevronDown className="size-4" strokeWidth={1.75} />
+        </motion.span>
+      </button>
+
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.div
+            id={panelId}
+            key="content"
+            initial={reduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={reduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+            transition={
+              reduceMotion
+                ? { duration: 0 }
+                : { duration: 0.26, ease: [0.22, 1, 0.36, 1] }
+            }
+            className="overflow-hidden"
+          >
+            <p className="max-w-2xl pb-5 pr-8 font-sans text-base leading-7 text-slate-500">
+              {item.a}
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
 export function Faq() {
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
+  const reduceMotion = Boolean(useReducedMotion())
+
   return (
     <section id="faq" className="scroll-mt-24 py-16 sm:py-24">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700">FAQ</p>
-          <h2 className="mt-3 text-balance text-3xl font-semibold tracking-[-0.035em] text-slate-950 sm:text-4xl">
+          <h2 className="font-crafty text-4xl font-normal leading-tight text-slate-950 sm:text-5xl">
             Questions, answered.
           </h2>
-          <p className="mt-3 max-w-sm text-sm leading-6 text-slate-600">
+          <p className="mt-4 max-w-sm font-sans text-base leading-7 text-slate-500">
             Everything runs locally, so most of the answers are about what your browser downloads
             and how to get the best cutout.
           </p>
           <a
             href="/privacy.html"
-            className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-slate-900 underline decoration-slate-300 underline-offset-4 transition hover:decoration-slate-900"
+            className="mt-5 inline-flex items-center gap-2 font-sans text-sm font-medium text-slate-900 underline decoration-slate-300 underline-offset-4 transition hover:decoration-slate-900"
           >
             Read the full privacy note
           </a>
         </div>
 
-        <div className="divide-y divide-slate-200 border-y border-slate-200">
-          {ITEMS.map((item) => (
-            <details key={item.q} className="group py-1">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left text-sm font-medium text-slate-900 [&::-webkit-details-marker]:hidden">
-                {item.q}
-                <ChevronDown className="size-4 shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-180" />
-              </summary>
-              <p className="max-w-2xl pb-5 pr-8 text-sm leading-6 text-slate-600">{item.a}</p>
-            </details>
+        <div className="divide-y divide-slate-300 border-y border-slate-300">
+          {ITEMS.map((item, index) => (
+            <FaqItem
+              key={item.q}
+              item={item}
+              index={index}
+              isOpen={openIndex === index}
+              onToggle={() => setOpenIndex(openIndex === index ? null : index)}
+              reduceMotion={reduceMotion}
+            />
           ))}
         </div>
       </div>

@@ -88,7 +88,7 @@ export function RemoverCard({ remover }: RemoverCardProps) {
             <h2 className="mt-5 text-xl font-semibold tracking-[-0.02em] text-slate-900">
               We couldn&apos;t process that image
             </h2>
-            <p className="mt-2 max-w-md text-sm leading-6 text-slate-600">
+            <p className="mt-2 max-w-md text-sm leading-6 text-slate-500">
               {remover.error ?? 'Something went wrong. Try a different image.'}
             </p>
             <p className="mt-2 text-xs text-slate-500">
