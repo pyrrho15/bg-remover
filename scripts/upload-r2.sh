@@ -43,7 +43,8 @@ for file in public/models/*.onnx; do
   npx wrangler r2 object put "$BUCKET/models/$(basename "$file")" \
     --file="$file" \
     --content-type="application/octet-stream" \
-    --cache-control="$cache_control"
+    --cache-control="$cache_control" \
+    --remote
 done
 
 echo "Uploading ONNX Runtime files to bucket: $BUCKET"
@@ -62,7 +63,8 @@ for file in "${ORT_FILES[@]}"; do
   npx wrangler r2 object put "$BUCKET/ort/$file" \
     --file="$ORT_DIR/$file" \
     --content-type="$content_type" \
-    --cache-control="$cache_control"
+    --cache-control="$cache_control" \
+    --remote
 done
 
 echo "Done."

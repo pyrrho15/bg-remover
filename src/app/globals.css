@@ -41,13 +41,6 @@
 }
 
 @layer utilities {
-  .page-grid-bg {
-    background-image:
-      linear-gradient(to right, rgb(15 23 42 / 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(15 23 42 / 0.05) 1px, transparent 1px);
-    background-size: 88px 88px;
-  }
-
   .checkerboard {
     background-color: #f8fafc;
     background-image:
@@ -138,6 +131,21 @@
 
 }
 
+@keyframes rope-sway {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(2px);
+  }
+}
+
+.rope-sway {
+  animation: rope-sway 8s ease-in-out infinite;
+  transform-origin: center;
+}
+
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -175,7 +183,8 @@
   }
 
   .animate-fade-up,
-  .animate-soft-pulse {
+  .animate-soft-pulse,
+  .rope-sway {
     animation: none;
   }
 
