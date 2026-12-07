@@ -1,6 +1,8 @@
 'use client'
 
+import { ColorBlobs } from './components/ColorBlobs'
 import { Faq } from './components/Faq'
+import { FeatureBento } from './components/FeatureBento'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
@@ -39,11 +41,7 @@ export default function App() {
           id="remover"
           className="relative scroll-mt-24 flex min-h-screen flex-col justify-center overflow-hidden py-16 sm:py-24"
         >
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-            <div className="absolute left-[2%] top-[10%] size-64 rounded-full bg-[#CEE3FD] opacity-60 blur-[100px]" />
-            <div className="absolute right-[4%] top-[44%] size-72 rounded-full bg-[#FBEBA5] opacity-60 blur-[110px]" />
-            <div className="absolute bottom-[5%] left-[36%] size-60 rounded-full bg-[#F7D2E7] opacity-60 blur-[100px]" />
-          </div>
+          <ColorBlobs />
 
           <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8">
             <div className="mx-auto mb-8 max-w-2xl text-center">
@@ -56,6 +54,7 @@ export default function App() {
         </section>
 
         <HowItWorks />
+        <FeatureBento />
         <Faq />
       </main>
       <Footer />

@@ -2,6 +2,7 @@
 
 import { ArrowRight, Check, Sparkles } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
+import { ColorBlobs } from './ColorBlobs'
 
 const TRUST = ['No uploads', 'No sign-up', 'Free to use']
 
@@ -13,9 +14,9 @@ export function Hero() {
       id="top"
       className="relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-36 sm:pt-32"
     >
-      <div className="hero-glow pointer-events-none absolute inset-0 -z-10" />
+      <ColorBlobs />
 
-      <div className="mx-auto grid w-full max-w-[85rem] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+      <div className="relative z-10 mx-auto grid w-full max-w-[85rem] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div className="animate-fade-up mx-auto max-w-2xl text-center lg:mx-0 lg:text-left">
           <h1 className="font-crafty text-[2.35rem] font-normal leading-[1.05] tracking-normal text-slate-950 sm:text-5xl lg:text-6xl">
             Remove Background

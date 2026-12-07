@@ -5,14 +5,12 @@ import {
   Cpu,
   Download,
   ImagePlus,
-  Layers,
   Lock,
-  MousePointerClick,
   ShieldCheck,
   WandSparkles,
-  Zap,
 } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
+import { ColorBlobs } from './ColorBlobs'
 
 const STEPS = [
   {
@@ -35,29 +33,6 @@ const STEPS = [
     title: 'Download a clean PNG',
     body: 'Compare before and after, then download a transparent PNG at the working resolution (up to 4096px).',
     color: '#FBEBA5',
-  },
-]
-
-const FEATURES = [
-  {
-    icon: ShieldCheck,
-    title: 'Private by design',
-    body: 'No upload endpoint, no image database, no account. The pixels never leave your browser tab.',
-  },
-  {
-    icon: Zap,
-    title: 'GPU when available',
-    body: 'Uses WebGPU on supported browsers and falls back to multi-threaded WebAssembly on the CPU.',
-  },
-  {
-    icon: MousePointerClick,
-    title: 'No sign-up, no queue',
-    body: 'Open the page, drop a photo, download the result. The whole flow takes seconds.',
-  },
-  {
-    icon: Layers,
-    title: 'Transparent, not approximated',
-    body: 'You get a real alpha channel PNG up to 4096px on the long edge — ready for design tools.',
   },
 ]
 
@@ -141,8 +116,10 @@ export function HowItWorks() {
   const reduceMotion = useReducedMotion()
 
   return (
-    <section id="how-it-works" className="scroll-mt-24 overflow-x-clip py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+    <section id="how-it-works" className="relative scroll-mt-24 overflow-x-clip py-16 sm:py-24">
+      <ColorBlobs />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="font-crafty text-4xl font-normal leading-tight text-slate-950 sm:text-[3rem]">
             Three simple steps
@@ -216,19 +193,6 @@ export function HowItWorks() {
               />
             ))}
           </div>
-        </div>
-
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {FEATURES.map((feature) => {
-            const Icon = feature.icon
-            return (
-              <div key={feature.title} className="rounded-2xl border border-slate-200 p-5">
-                <Icon className="size-5 text-emerald-600" />
-                <h3 className="mt-3 text-sm font-semibold text-slate-900">{feature.title}</h3>
-                <p className="mt-1.5 text-xs leading-5 text-slate-600">{feature.body}</p>
-              </div>
-            )
-          })}
         </div>
 
         <div
