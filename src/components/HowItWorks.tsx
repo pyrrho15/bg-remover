@@ -1,14 +1,6 @@
 'use client'
 
-import {
-  ArrowRight,
-  Cpu,
-  Download,
-  ImagePlus,
-  Lock,
-  ShieldCheck,
-  WandSparkles,
-} from 'lucide-react'
+import { Download, ImagePlus, WandSparkles } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { ColorBlobs } from './ColorBlobs'
 
@@ -192,53 +184,6 @@ export function HowItWorks() {
                 reduceMotion={Boolean(reduceMotion)}
               />
             ))}
-          </div>
-        </div>
-
-        <div
-          id="privacy"
-          className="relative mt-16 scroll-mt-24 overflow-hidden rounded-[2rem] bg-slate-900 px-6 py-9 text-white sm:px-10 sm:py-12"
-        >
-          <div className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-emerald-500/20 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-28 left-1/3 size-72 rounded-full bg-teal-400/10 blur-3xl" />
-
-          <div className="relative grid gap-9 lg:grid-cols-[1.35fr_1fr] lg:items-center">
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-medium text-emerald-200">
-                <ShieldCheck className="size-3.5" />
-                Privacy by default
-              </span>
-              <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">
-                Your photos never leave this tab.
-              </h2>
-              <p className="mt-3 max-w-xl text-sm leading-6 text-slate-300">
-                Picxel is a static website with no upload endpoint. The model runs in a Web Worker
-                on your GPU or CPU, and the result is created as a local blob. There is no account,
-                no image database, and no server-side history to delete.
-              </p>
-              <a
-                href="/privacy.html"
-                className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-emerald-300 transition hover:text-emerald-200"
-              >
-                Read the privacy note
-                <ArrowRight className="size-4" />
-              </a>
-            </div>
-
-            <ul className="grid gap-3 text-sm">
-              <li className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3">
-                <Lock className="size-4 text-emerald-300" />
-                No image uploads
-              </li>
-              <li className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3">
-                <ShieldCheck className="size-4 text-emerald-300" />
-                No analytics scripts
-              </li>
-              <li className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3">
-                <Cpu className="size-4 text-emerald-300" />
-                Models cached on your device
-              </li>
-            </ul>
           </div>
         </div>
       </div>
