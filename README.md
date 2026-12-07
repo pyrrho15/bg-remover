@@ -117,6 +117,8 @@ Next is configured with `output: 'export'`, so every build is a static site in `
 
 Cloudflare Pages has a **25 MB per-file limit**, and the ONNX models plus the ORT WebAssembly runtime are larger than that. Keep the static app on Pages and the large files in an R2 bucket with a public custom domain.
 
+For a beginner-friendly walkthrough using the free `*.pages.dev` and `*.r2.dev` URLs, see [`docs/cloudflare-pages-r2.md`](docs/cloudflare-pages-r2.md).
+
 1. Log in to Wrangler, create an R2 bucket, and connect a custom domain such as `assets.example.com` (public access enabled):
 
 ```bash
