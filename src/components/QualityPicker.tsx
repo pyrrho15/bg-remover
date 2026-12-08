@@ -1,4 +1,4 @@
-import { Check, Cpu, Sparkles, Zap } from 'lucide-react'
+import { Check, Cpu, Lock, Sparkles, Zap } from 'lucide-react'
 import { MODEL_ORDER, MODELS, formatModelSize, type ModelId } from '../lib/models'
 import { cn } from '../lib/cn'
 
@@ -7,6 +7,8 @@ interface QualityPickerProps {
   onChange: (modelId: ModelId) => void
   disabled?: boolean
   fastReady?: boolean
+  lockedValue?: ModelId
+  stacked?: boolean
 }
 
 const ICONS: Record<ModelId, typeof Zap> = {
@@ -21,11 +23,18 @@ const BADGES: Partial<Record<ModelId, string>> = {
   best: 'Finest detail',
 }
 
-export function QualityPicker({ value, onChange, disabled, fastReady }: QualityPickerProps) {
+export function QualityPicker({
+  value,
+  onChange,
+  disabled,
+  fastReady,
+  lockedValue,
+  stacked,
+}: QualityPickerProps) {
   const selected = MODELS[value]
 
   return (
-    <div className="mt-5 border-t border-slate-100 pt-5">
+    <div className={cn('border-slate-100', stacked ? 'mt-4 pt-4' : 'mt-5 border-t pt-5')}>
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
           <p className="text-lg font-semibold text-slate-900 sm:text-xl">Quality</p>
@@ -41,13 +50,15 @@ export function QualityPicker({ value, onChange, disabled, fastReady }: QualityP
       <div
         role="radiogroup"
         aria-label="Background removal quality"
-        className="mt-3 grid gap-2 sm:grid-cols-3"
+        className={cn('mt-3 grid gap-2', stacked ? 'grid-cols-1' : 'sm:grid-cols-3')}
       >
         {MODEL_ORDER.map((id) => {
           const model = MODELS[id]
           const Icon = ICONS[id]
           const active = value === id
           const ready = id === 'fast' && fastReady
+          const locked = lockedValue === id
+          const unavailable = disabled || locked
 
           return (
             <button
@@ -55,7 +66,7 @@ export function QualityPicker({ value, onChange, disabled, fastReady }: QualityP
               type="button"
               role="radio"
               aria-checked={active}
-              disabled={disabled}
+              disabled={unavailable}
               data-testid={`quality-${id}`}
               onClick={() => onChange(id)}
               className={cn(
@@ -63,7 +74,7 @@ export function QualityPicker({ value, onChange, disabled, fastReady }: QualityP
                 active
                   ? 'border-emerald-500 bg-emerald-50/70 ring-1 ring-emerald-500'
                   : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50',
-                disabled && 'cursor-not-allowed opacity-60',
+                unavailable && 'cursor-not-allowed opacity-60',
               )}
             >
               <span
@@ -80,10 +91,16 @@ export function QualityPicker({ value, onChange, disabled, fastReady }: QualityP
                   <span className="font-crafty text-xl leading-none text-slate-900 sm:text-xl">
                     {model.name}
                   </span>
-                  {ready && (
-                    <span className="rounded-full bg-emerald-100 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-emerald-700">
-                      Ready
+                  {locked ? (
+                    <span className="rounded-full bg-slate-200 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-slate-600">
+                      Current
                     </span>
+                  ) : (
+                    ready && (
+                      <span className="rounded-full bg-emerald-100 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-emerald-700">
+                        Ready
+                      </span>
+                    )
                   )}
                 </span>
                 <span className="mt-1 block font-sans text-xs font-medium text-slate-500 sm:text-sm">
@@ -93,15 +110,17 @@ export function QualityPicker({ value, onChange, disabled, fastReady }: QualityP
 
               {active && (
                 <span className="absolute right-2 top-2 grid size-5 place-items-center rounded-full bg-emerald-500 text-white">
-                  <Check className="size-3" strokeWidth={3} />
+                  {locked ? (
+                    <Lock className="size-3" strokeWidth={2.5} />
+                  ) : (
+                    <Check className="size-3" strokeWidth={3} />
+                  )}
                 </span>
               )}
             </button>
           )
         })}
       </div>
-
-
     </div>
   )
 }

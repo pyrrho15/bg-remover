@@ -68,15 +68,10 @@ export function RemoverCard({ remover }: RemoverCardProps) {
           </div>
         )}
 
-        {showResult ? (
+        {isBusy && remover.originalUrl ? (
+          <ProcessingCard originalUrl={remover.originalUrl} fileName={remover.fileName} />
+        ) : showResult ? (
           <ResultView remover={remover} />
-        ) : isBusy && remover.originalUrl ? (
-          <ProcessingCard
-            originalUrl={remover.originalUrl}
-            fileName={remover.fileName}
-            status={remover.status}
-            onCancel={remover.reset}
-          />
         ) : remover.phase === 'error' ? (
           <div
             data-testid="error"

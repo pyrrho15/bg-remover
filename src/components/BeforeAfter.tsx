@@ -8,13 +8,21 @@ interface BeforeAfterProps {
   width: number
   height: number
   alt?: string
+  maxHeight?: number
 }
 
 function clamp(value: number): number {
   return Math.min(100, Math.max(0, value))
 }
 
-export function BeforeAfter({ originalUrl, resultUrl, width, height, alt }: BeforeAfterProps) {
+export function BeforeAfter({
+  originalUrl,
+  resultUrl,
+  width,
+  height,
+  alt,
+  maxHeight = 560,
+}: BeforeAfterProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [position, setPosition] = useState(50)
   const [dragging, setDragging] = useState(false)
@@ -66,7 +74,7 @@ export function BeforeAfter({ originalUrl, resultUrl, width, height, alt }: Befo
           'relative w-full touch-none select-none overflow-hidden rounded-2xl bg-slate-100 ring-1 ring-slate-200',
           dragging ? 'cursor-grabbing' : 'cursor-ew-resize',
         )}
-        style={{ aspectRatio: `${width} / ${height}`, maxHeight: 560 }}
+        style={{ aspectRatio: `${width} / ${height}`, maxHeight }}
       >
         <img
           src={originalUrl}

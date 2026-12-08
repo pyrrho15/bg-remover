@@ -47,9 +47,17 @@ export function Hero() {
             animate="rest"
             whileHover={reduceMotion ? undefined : 'hover'}
             whileFocus={reduceMotion ? undefined : 'hover'}
-            className="group mt-8 inline-flex items-center gap-3 rounded-full border border-slate-950/70 bg-[#fffdf7] py-1.5 pl-5 pr-2 text-[#30332a] shadow-[0_5px_0_rgb(75_75_63/0.14),0_14px_28px_-16px_rgb(15_23_42/0.35)] transition-transform duration-300  lg:mt-10"
+            className="group relative mt-8 inline-flex items-center gap-3 overflow-hidden rounded-full border border-[#e7ded3] bg-[#fffdf8] py-1.5 pl-5 pr-2 text-slate-900 shadow-[0_12px_24px_-20px_rgb(15_23_42/0.45)] transition-transform duration-300 lg:mt-10"
           >
-            <span className="font-crafty text-xl leading-none sm:text-sm">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-12 -top-14 size-36 rotate-[18deg] rounded-full opacity-80 blur-[2px] transition-transform duration-500 group-hover:scale-110"
+              style={{
+                background:
+                  'conic-gradient(from 210deg at 50% 50%, #CEE3FD 0deg 120deg, #FBEBA5 120deg 240deg, #F7D2E7 240deg 360deg)',
+              }}
+            />
+            <span className="relative z-10 font-crafty text-xl leading-none sm:text-sm">
               Remove now
             </span>
             <motion.span
@@ -58,7 +66,7 @@ export function Hero() {
                 hover: { rotate: 90 },
               }}
               transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-              className="grid size-7 place-items-center rounded-full bg-slate-950 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.18)]"
+              className="relative z-10 grid size-7 place-items-center rounded-full bg-slate-950 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.18)]"
             >
               <ArrowRight className="size-4" />
             </motion.span>

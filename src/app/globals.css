@@ -139,6 +139,19 @@
   transform-origin: center;
 }
 
+@keyframes scanner-sweep {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(310%);
+  }
+}
+
+.scanner-sweep {
+  animation: scanner-sweep 1.6s linear infinite;
+}
+
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -179,6 +192,11 @@
   .animate-soft-pulse,
   .rope-sway {
     animation: none;
+  }
+
+  .scanner-sweep {
+    animation: none;
+    transform: translateX(81%);
   }
 
   *,

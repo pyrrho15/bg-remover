@@ -70,11 +70,12 @@ test('removes a background, downloads a transparent PNG, and enhances', async ({
   const download = await downloadPromise
   expect(download.suggestedFilename()).toBe('picxel-portrait.png')
 
-  await page.getByTestId('enhance-balanced').click()
+  await page.getByTestId('quality-balanced').click()
   await expect(page.getByTestId('model-badge')).toContainText('Balanced', {
     timeout: 120_000,
   })
-  await expect(page.getByTestId('enhance-balanced')).toHaveCount(0)
+  await expect(page.getByTestId('quality-balanced')).toBeDisabled()
+  await expect(page.getByTestId('quality-fast')).toBeEnabled()
   await expect(page.getByTestId('result-image')).toBeVisible()
 
   expect(errors).toEqual([])
